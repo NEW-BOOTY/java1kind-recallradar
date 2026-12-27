@@ -1,0 +1,29 @@
+---
+// Copyright © 2026 Devin B. Royal. All Rights Reserved.
+import Base from '../layouts/Base.astro';
+import recalls from '../data/recalls.json';
+---
+<Base title="Search recalls" description="Search published official product recalls by product, brand, manufacturer or hazard.">
+  <h1>Search recalls</h1>
+  <label>Keyword <input id="q" type="search" placeholder="e.g. space heater" style="width:100%;padding:0.5rem" /></label>
+  <p class="meta"><span id="count">{recalls.length}</span> recalls</p>
+  <div id="results">
+    {recalls.map(r => (
+      <article class="card" data-text={`${r.title} ${r.product_name} ${r.manufacturer} ${r.category} ${r.hazard}`.toLowerCase()}>
+        <h3><a href={`/recalls/${r.id}/`}>{r.title}</a></h3>
+        <p class="meta">{r.publication_date} · {r.category} · Source: CPSC ·
+        <a href={r.official_url} rel="noopener">Official notice</a></p>
+      </article>
+    ))}
+  </div>
+  <script is:inline>
+    const q = document.getElementById('q');
+    const cards = [...document.querySelectorAll('#results .card')];
+    q.addEventListener('input', () => {
+      const term = q.value.trim().toLowerCase(); let n = 0;
+      cards.forEach(c => { const show = !term || c.dataset.text.includes(term); c.style.display = show ? '' : 'none'; if (show) n++; });
+      document.getElementById('count').textContent = n;
+    });
+  </script>
+</Base>
+{/* Copyright © 2026 Devin B. Royal. All Rights Reserved. */}

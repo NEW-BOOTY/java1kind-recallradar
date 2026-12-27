@@ -1,0 +1,43 @@
+---
+// Copyright © 2026 Devin B. Royal. All Rights Reserved.
+const { title, description } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{title} | RecallRadar</title>
+  <meta name="description" content={description} />
+  <link rel="canonical" href={canonical} />
+  <style>
+    body { font-family: system-ui, sans-serif; margin: 0; color: #14202e; }
+    header, footer { background: #0b2a4a; color: #fff; padding: 1rem; }
+    header a, footer a { color: #bcd8f5; margin-right: 1rem; }
+    main { max-width: 960px; margin: 0 auto; padding: 1.5rem 1rem 3rem; }
+    .card { border: 1px solid #d5dde5; border-radius: 8px; padding: 1rem; margin: 0.75rem 0; }
+    .meta { color: #52616f; font-size: 0.9rem; }
+    .badge { background:#e8f0f8; border-radius: 4px; padding: 0.1rem 0.4rem; font-size: 0.8rem; }
+  </style>
+</head>
+<body>
+  <header>
+    <strong>RecallRadar™</strong>
+    <nav aria-label="Main">
+      <a href="/">Home</a><a href="/search/">Search recalls</a><a href="/recent/">Recent</a>
+      <a href="/categories/">Categories</a><a href="/pricing/">Pricing</a>
+      <a href="/how-it-works/">How it works</a><a href="/faq/">FAQ</a><a href="/contact/">Contact</a>
+    </nav>
+  </header>
+  <main><slot /></main>
+  <footer>
+    <p>Recall data: U.S. Consumer Product Safety Commission (CPSC). RecallRadar is not
+    affiliated with or endorsed by any government agency. Always confirm details on the
+    official notice linked from each recall.</p>
+    <p><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/disclaimer/">Disclaimer</a></p>
+    <p>© 2026 RecallRadar. All rights reserved.</p>
+  </footer>
+</body>
+</html>
+{/* Copyright © 2026 Devin B. Royal. All Rights Reserved. */}

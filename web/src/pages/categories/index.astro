@@ -1,0 +1,14 @@
+---
+// Copyright © 2026 Devin B. Royal. All Rights Reserved.
+import Base from '../../layouts/Base.astro';
+import categories from '../../data/categories.json';
+---
+<Base title="Recall categories" description="Browse official product recalls by product category. Category pages are published only where enough official recalls exist to be useful.">
+  <h1>Recall categories</h1>
+  <p>Pages are generated only for categories with multiple official recalls in the
+  tracked dataset — no empty pages.</p>
+  <ul>
+    {categories.map(c => <li><a href={`/categories/${c.slug}/`}>{c.name}</a> <span class="badge">{c.count} recalls</span></li>)}
+  </ul>
+</Base>
+{/* Copyright © 2026 Devin B. Royal. All Rights Reserved. */}

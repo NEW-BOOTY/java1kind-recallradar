@@ -1,0 +1,30 @@
+[
+ {
+  "name": "Adult Bed Rails",
+  "slug": "adult-bed-rails",
+  "count": 3,
+  "recall_ids": [
+   "27029",
+   "27014",
+   "27005"
+  ]
+ },
+ {
+  "name": "Electric Blankets/Warmers",
+  "slug": "electric-blankets-warmers",
+  "count": 2,
+  "recall_ids": [
+   "27009",
+   "27011"
+  ]
+ },
+ {
+  "name": "Squeeze or Squeaker Toys",
+  "slug": "squeeze-or-squeaker-toys",
+  "count": 2,
+  "recall_ids": [
+   "27003",
+   "27006"
+  ]
+ }
+]

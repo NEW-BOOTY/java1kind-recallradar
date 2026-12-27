@@ -1,0 +1,39 @@
+---
+// Copyright © 2026 Devin B. Royal. All Rights Reserved.
+import Base from '../../layouts/Base.astro';
+import recalls from '../../data/recalls.json';
+
+export function getStaticPaths() {
+  return recalls.map(r => ({ params: { id: r.id }, props: { recall: r } }));
+}
+const { recall } = Astro.props;
+const ld = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": recall.title,
+  "datePublished": recall.publication_date,
+  "author": { "@type": "Organization", "name": "U.S. Consumer Product Safety Commission" },
+  "url": recall.official_url
+};
+---
+<Base title={recall.title} description={`${recall.hazard || recall.title} — official CPSC recall, published ${recall.publication_date}.`}>
+  <script type="application/ld+json" set:html={JSON.stringify(ld)} />
+  <nav aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/recent/">Recalls</a> / {recall.id}</nav>
+  <h1>{recall.title}</h1>
+  <p class="meta">Published {recall.publication_date}
+    {recall.update_date && recall.update_date !== recall.publication_date ? ` · Updated ${recall.update_date}` : ''}
+    · Source: U.S. Consumer Product Safety Commission · Retrieved {recall.retrieved_at}</p>
+  <p><span class="badge">{recall.category}</span></p>
+  <h2>Product</h2>
+  <p>{recall.product_name}{recall.manufacturer ? ` — ${recall.manufacturer}` : ''}</p>
+  {recall.models.length > 0 && <p>Models: {recall.models.join(', ')}</p>}
+  {recall.upcs.length > 0 && <p>UPCs: {recall.upcs.join(', ')}</p>}
+  <h2>Hazard</h2><p>{recall.hazard}</p>
+  <h2>Remedy</h2><p>{recall.remedy}</p>
+  <h2>Details</h2><p>{recall.description}</p>
+  <p><a href={recall.official_url} rel="noopener"><strong>Read the official CPSC notice</strong></a></p>
+  <p class="meta">This page summarizes an official government recall notice. RecallRadar
+  matching is automated and is not the recall itself; confirm your product's model or UPC
+  on the official notice.</p>
+</Base>
+{/* Copyright © 2026 Devin B. Royal. All Rights Reserved. */}

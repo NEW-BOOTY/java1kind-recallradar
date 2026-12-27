@@ -1,0 +1,26 @@
+---
+// Copyright © 2026 Devin B. Royal. All Rights Reserved.
+import Base from '../layouts/Base.astro';
+import recalls from '../data/recalls.json';
+const recent = recalls.slice(0, 10);
+const lastUpdated = recalls.length ? recalls.map(r => r.retrieved_at).sort().slice(-1)[0] : '';
+---
+<Base title="Product recall monitoring for sellers" description="Search official U.S. product recalls and monitor the brands, categories and products your business sells. Source: CPSC.">
+  <h1>Know when a product you sell is recalled.</h1>
+  <p>RecallRadar collects official U.S. Consumer Product Safety Commission recall notices,
+  makes them searchable, and — for subscribers — watches your brands, categories, keywords
+  and model numbers so a matching recall reaches you by email with the reason it matched.</p>
+  <p><a href="/search/">Search recalls</a> · <a href="/pricing/">See plans</a></p>
+  <p class="meta">Data freshness: last retrieved {lastUpdated}. Source: CPSC.
+  A watchlist match is a lead to check against the official notice — only an exact model
+  or UPC match identifies a specific product.</p>
+  <h2>Most recent recalls</h2>
+  {recent.map(r => (
+    <article class="card">
+      <h3><a href={`/recalls/${r.id}/`}>{r.title}</a></h3>
+      <p class="meta">{r.publication_date} · {r.category} · Source: CPSC</p>
+      <p>{r.hazard}</p>
+    </article>
+  ))}
+</Base>
+{/* Copyright © 2026 Devin B. Royal. All Rights Reserved. */}

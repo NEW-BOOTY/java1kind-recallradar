@@ -1,0 +1,16 @@
+---
+// Copyright © 2026 Devin B. Royal. All Rights Reserved.
+import Base from '../layouts/Base.astro';
+import recalls from '../data/recalls.json';
+---
+<Base title="Recent recalls" description="The most recently published official CPSC product recalls tracked by RecallRadar.">
+  <h1>Recent recalls</h1>
+  {recalls.map(r => (
+    <article class="card">
+      <h3><a href={`/recalls/${r.id}/`}>{r.title}</a></h3>
+      <p class="meta">Published {r.publication_date} · {r.category} · Source: CPSC</p>
+      <p>{r.hazard} {r.remedy ? `Remedy: ${r.remedy}` : ''}</p>
+    </article>
+  ))}
+</Base>
+{/* Copyright © 2026 Devin B. Royal. All Rights Reserved. */}
